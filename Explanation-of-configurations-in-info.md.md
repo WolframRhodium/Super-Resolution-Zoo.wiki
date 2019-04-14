@@ -4,7 +4,7 @@ All models have been adjusted such that they all accept floating point input ima
 
 1. `up_scale`: (uint) This parameter indicates the up-scaling factor of the whole processing pipeline. For super-resolution models, the corresponding values are usually 2, 3, 4, 8, while for other models that deal with other tasks like denoising, compression artifacts reduction or dehazing, the corresponding values are usually 1.
 
-2. `is_rgb_model`: (bool) This parameter indicates whether the corresponding models operate on RGB images (`channels`=3) directly. If not, the models operate on gray-scale images (`channels`=1).
+2. `is_rgb_model`: (bool) This parameter indicates whether the corresponding models operate on RGB images (`channels`=3) directly. If not, the models operate on gray-scale images (`channels`=1), which are usually the luminance images converted from RGB images using MATLAB's `rgb2ycbcr`. Note however that this might not be the case for several models since they use a slightly different RGB-to-luminance formula (sorry I forgot which models met this condition).
 
 3. `pad`, `crop`: (uint or None) These parameters indicate spatial padding (before processing) or cropping (after processing) that are required for the corresponding processing pipeline.
 
